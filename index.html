@@ -1,430 +1,218 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-   <!-- --------- UNICONS ---------- -->
-   <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
-
-   <!-- font awsomes -->
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-      crossorigin="anonymous" referrerpolicy="no-referrer" />
-   <!-- --------- CSS ---------- -->
-   <link rel="stylesheet" href="./styles.css">
-
-   <!-- --------- FAVICON ---------- -->
-   <link rel="shortcut icon" href="assets/images/favicon.png" type="image/x-icon">
-
-   <!-- --------- EMAILJS ---------- -->
-   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-
-
-
-   <title>Portfolio | Kanav Gathe</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanav Gathe — Aspiring Product Manager | MBA (Analytics), IIM Kashipur '28</title>
+<meta name="description" content="Kanav Gathe: CS engineer turned MBA (Analytics) candidate at IIM Kashipur. Builder of LiveTimetable (25 users onboarded, 11 retained). Open to Product Management internships, summer 2027.">
+<style>
+  :root{
+    --bg:#0b0f14; --surface:#111820; --surface2:#16202b; --text:#e8eef4; --muted:#9fb0c0;
+    --accent:#f5c518; --accent2:#2dd4bf; --line:#22303f; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px}
+  header{position:sticky;top:0;background:rgba(11,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:16px;flex-wrap:wrap}
+  nav .brand{font-weight:700;letter-spacing:.02em}
+  nav .links{display:flex;gap:18px;font-size:.92rem}
+  nav .links a{color:var(--muted)}
+  nav .links a:hover{color:var(--text);text-decoration:none}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  .eyebrow{color:var(--accent);font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:clamp(2.1rem,5.5vw,3.4rem);line-height:1.12;letter-spacing:-.02em}
+  h1 .hl{color:var(--accent)}
+  .sub{color:var(--muted);font-size:1.12rem;margin-top:18px;max-width:640px}
+  .cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid var(--line);color:var(--text)}
+  .btn.primary{background:var(--accent);color:#141414;border-color:var(--accent)}
+  .btn:hover{text-decoration:none;transform:translateY(-1px)}
+  .badge{display:inline-block;margin-top:26px;padding:8px 14px;border:1px solid var(--accent2);color:var(--accent2);border-radius:999px;font-size:.88rem;font-weight:600}
+  h2{font-size:1.7rem;letter-spacing:-.01em;margin-bottom:8px}
+  .lede{color:var(--muted);max-width:680px;margin-bottom:26px}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:26px 0}
+  .metric{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .metric .num{font-size:2rem;font-weight:800;color:var(--accent)}
+  .metric .lbl{color:var(--muted);font-size:.88rem;margin-top:4px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:16px}
+  .card h3{font-size:1.12rem;margin-bottom:4px}
+  .card .meta{color:var(--accent2);font-size:.88rem;font-weight:600;margin-bottom:10px}
+  .card p{color:var(--muted)}
+  .card p strong{color:var(--text)}
+  ul.tight{margin:10px 0 0 18px;color:var(--muted)}
+  ul.tight li{margin-bottom:6px}
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .skillbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .skillbox h3{font-size:1rem;margin-bottom:12px;color:var(--accent)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.86rem;color:var(--text)}
+  .lesson{border-left:3px solid var(--accent);padding:6px 0 6px 18px;margin:22px 0;color:var(--text);font-size:1.05rem}
+  footer{padding:40px 0 56px;color:var(--muted);font-size:.92rem}
+  footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+  @media(max-width:560px){section{padding:42px 0}nav .links{gap:12px;font-size:.86rem}}
+</style>
 </head>
-
 <body>
-   <div class="container">
-      <!-- --------------- HEADER --------------- -->
-      <nav id="header">
-         <div class="nav-logo">
-            <p class="nav-name">Kanav Gathe</p>
-            <span>.</span>
-         </div>
-         <div class="nav-menu" id="myNavMenu">
-            <ul class="nav_menu_list">
-               <li class="nav_list">
-                  <a href="#home" class="nav-link active-link">Home</a>
-                  <div class="circle"></div>
-               </li>
-               <li class="nav_list">
-                  <a href="#about" class="nav-link">Tech Stack</a>
-                  <div class="circle"></div>
-               </li>
-               <li class="nav_list">
-                  <a href="#projects" class="nav-link">Projects</a>
-                  <div class="circle"></div>
-               </li>
-               <li class="nav_list">
-                  <a href="#contact" class="nav-link">Contact</a>
-                  <div class="circle"></div>
-               </li>
-            </ul>
-         </div>
-         <div class="nav-button">
-            <button class="btn" id="cvButton" onclick="handleCvClick()">Download CV<i class="uil uil-file-alt"></i></button>
-
-         </div>
-         <div class="nav-menu-btn">
-            <i class="uil uil-bars" onclick="myMenuFunction()"></i>
-         </div>
-      </nav>
-
-
-      <!-- -------------- MAIN ---------------- -->
-      <main class="wrapper">
-         <!-- -------------- FEATURED BOX ---------------- -->
-         <section class="featured-box" id="home">
-            <div class="featured-text">
-               <div class="featured-text-card">
-                  <span>Kanav Gathe</span>
-               </div>
-               <div class="featured-name">
-                  <p>I'm <span class="typedText"></span></p>
-               </div>
-               <div class="featured-text-info">
-                  <p>I am a dedicated DevOps engineer with expertise in cloud technologies, CI/CD pipelines, and infrastructure automation. My goal is to streamline operations and enhance efficiency using modern DevOps practices.
-
-                  </p>
-               </div>
-               <div class="featured-text-btn">
-                  <button class="btn blue-btn">Hire Me</button>
-                  <button class="btn" id="cvButton" onclick="handleCvClick()">Download CV<i class="uil uil-file-alt"></i></button>
-               </div>
-               <div class="social_icons">
-                  <div class="icon"><a href="https://www.instagram.com/gathe_kanav/"><i class="uil uil-instagram"></a></i></div>
-                  <div class="icon"><a href="https://www.linkedin.com/in/gathekanav/"><i class="uil uil-linkedin-alt"></a></i></div>
-                  <div class="icon"><a href="https://x.com/gathe_kanav"><i class="fa-brands fa-x-twitter"></a></i></div>
-                  <div class="icon"><a href="https://github.com/SlayerK15"><i class="uil uil-github-alt"></a></i></div>
-               </div>
-            </div>
-            <div class="featured-image">
-               <div class="image">
-                  <img src="./images/profile.jpg" alt="avatar">
-               </div>
-            </div>
-            <div class="scroll-icon-box">
-               <a href="#about" class="scroll-btn">
-                  <i class="uil uil-mouse-alt"></i>
-                  <p>Scroll Down</p>
-               </a>
-            </div>
-
-         </section>
-         <!-- -------------- ABOUT BOX ---------------- -->
-         <section class="section" id="about">
-            <div class="top-header">
-               <h1>Tech Stack</h1>
-            </div>
-            <div class="row">
-               <div class="col">
-                  <div class="about-info">
-                     <img src="./images/aws.svg" alt="">
-                     <img src="./images/docker.svg" alt="">
-                     <img src="./images/kubernetes.svg" alt="">
-                     <img src="./images/terraform.svg" alt="">
-                     <img src="./images/jenkins.svg" alt="">
-                     <img src="./images/linux.svg" alt="">
-                     <img src="./images/git.svg" alt="">
-                     <img src="./images/prometheus.svg" alt="">
-
-                     <img src="./images/grafana.svg" alt="">
-                     <img src="./images/bash.svg" alt="">
-                     <img src="./images/python.svg" alt="">
-                     <img src="./images/java.svg" alt="">
-                     <img src="./images/c.svg" alt="">
-                     <img src="./images/html.svg" alt="">
-                     <img src="./images/css.svg" alt="">
-                     <img src="./images/javascript.svg" alt="">
-                     <img src="./images/django.svg" alt="">
-                     <img src="./images/flask.svg" alt="">
-
-                     
-                     
-
-                    
-                     
-                  </div>
-               </div>
-               
-            </div>
-         </section>
-
-         <!-- -------------- PROJECT BOX ---------------- -->
-             <!--! Card wala division -->
-         <section class="section" id="projects">
-            <div class="top-header">
-               <h1>Projects</h1>
-            </div>
-            <div class="project-container">
-                <!-- !1st -->
-               <div class="project-box">
-                  <h3>Is This Laptop Good for You?
-                  </h3>
-                  <label>
-                     <h4>A web app deployed on AWS, consisting of:</h4>
-                     <ul><li>Web crawler spider to fetch data from Amazon.</li>
-                        <li>Data parser and visualization app for manual data review.</li>
-                        <li>AI-powered React frontend to suggest top laptops based on user inputs.</li></ul>
-                  </label>
-                  <div class="icons_Edited">
-                     <img src="./logos/aws.svg" alt="">
-                     <img src="./logos/mongodb.svg" alt="">
-                     <img src="./logos/react.svg" alt="">
-                  </div>
-                  <a class="mayaButton" href="https://github.com/SlayerK15/isthislaptopgoodforu.git">
-
-                     <button class="card-button">Github</button>
-                  </a>
-
-               </div>
-               <!-- !2nd -->
-               <div class="project-box">
-                  <h3> Online Compiler Infrastructure 
-
-
-                  </h3>
-                  <label>
-                     <h4>An online compiler deployed on AWS ECS</h4>
-                     <ul>
-                        <li>
-                           Automated deployment and destruction workflows with GitHub Actions.
-
-                        </li>
-                        <li>Secure infrastructure setup with VPC, ECS, IAM, and CloudWatch integration.</li>
-                        
-                     </ul>
-
-
-                  </label>
-                  <div class="icons_Edited">
-                    <img src="./logos/aws.svg" alt="">
-                    <img src="./logos/docker.svg" alt="">
-                  </div>
-                  <a class="mayaButton" href="https://github.com/SlayerK15/Online-Compiler
-                  ">
-
-                     <button class="card-button">Github</button>
-                  </a>
-
-               </div>
-               <!-- !3rd -->
-               <div class="project-box">
-                  <h3>React Quotes App On EC2
-
-                  </h3>
-                  <label>
-                     <h4>A quotes application that
-                        :</h4>
-                     <ul>
-                        <li>Searches through 50,000 quotes based on authors.</li>
-                        <li>Features a random quote of the day.</li>
-                        <li>Deployed as a Docker container on an AWS EC2 instance.</li>
-
-                     </ul>
-                  </label>
-                  <div class="icons_Edited">
-                    <img src="./logos/aws.svg" alt="">
-                    <img src="./logos/mongodb.svg" alt="">
-                    <img src="./logos/docker.svg" alt="">
-
-                  </div>
-                  <a class="mayaButton" href="https://github.com/SlayerK15/QuoteApp
-                  ">
-
-                     <button class="card-button">Github</button>
-                  </a>
-
-               </div>
-               <!-- !4th -->
-
-               <div class="project-box">
-                  <h3>DevOps Tools Installation Suite
-
-                  </h3>
-                  <label>
-                     <h4>Comprehensive scripts for installing popular DevOps tools</h4>
-                    <ul>
-                     <li> 
-                        Features include dependency resolution, logging, and clean/force installation options.
-                        </li>
-                        <li>Supports tools like Docker, Jenkins, Kubernetes, Minikube, and Terraform.</li>
-                    </ul>
-
-                  </label>
-                  <div class="icons_Edited">
-                    <img src="./logos/bash.svg" alt="">
-                    <img src="./logos/linux.svg" alt="">
-                  </div>
-                  <a class="mayaButton" href="https://github.com/SlayerK15/Scripts
-                  ">
-
-                     <button class="card-button">Github</button>
-                  </a>
-
-               </div>
-               <!-- !5th -->
-
-               <div class="project-box">
-                  <h3>Simple Task Manager
-
-                  </h3>
-                  <label>
-                     <h4>A minimalist task management application </h4>
-                     <ul>
-                        <li>Built with Flask and MongoDB, containerized using Docker.</li>
-                        
-                        <li>Features a clean interface for adding and viewing tasks</li>
-                        <li>includes Grafana Dashboard and Jenkinsfile integration for enhanced monitoring and CI/CD support.</li>                           
-
-                       
-                     </ul>
-                  </label>
-                  <div class="icons_Edited">
-                     <img src="./logos/aws.svg" alt="">
-                     <img src="./logos/mongodb.svg" alt="">
-                     <img src="./logos/grafana.svg" alt="">
-                     <img src="./logos/prometheus.svg" alt="">
-                  </div>
-                  <a class="mayaButton" href="https://github.com/SlayerK15/Task-Manager
-                  ">
-
-                     <button class="card-button">Github</button>
-                  </a>
-
-               </div>
-               <!-- !6th -->
-
-               <div class="project-box">
-                  <h3>AWS S3 Website Hosting
-                  </h3>
-                  <label>
-                     <h4>Automated deployment of a static website on AWS S3 with website hosting enabled.</h4>
-                      
-                     <ul>
-                        <li>Utilizes GitHub Actions for seamless CI/CD to sync updates on code changes.  
-                            
-                           </li>
-                           <li>Supports efficient, scalable, and cost-effective static content delivery. </li>
-                           <li>Ideal for hosting personal portfolios, blogs, or static web pages.</li>
-                     </ul>
-                  </label>
-                  <div class="icons_Edited">
-                    <img src="./logos/aws.svg" alt="">
-                    
-                  </div>
-                  <a class="mayaButton" href="https://github.com/SlayerK15/Portfolio">
-
-                     <button class="card-button">Github</button>
-                  </a>
-
-               </div>
-
-            </div>
-         </section>
-
-         <!-- -------------- CONTACT BOX ---------------- -->
-        <section class="section" id="contact">
-            <div class="top-header">
-                <h1>Get in touch</h1>
-                <span>Do you have a project in your mind, contact me here</span>
-            </div>
-            <div class="row">
-                <div class="col">
-                    <div class="contact-info">
-                        <h2>Find Me <i class="uil uil-corner-right-down"></i></h2>
-                        <p><i class="uil uil-envelope"></i> Email: gathekanav@gmail.com</p>
-                        <p><i class="uil uil-phone"></i> Tel: +91 8999816954</p>
-                    </div>
-                </div>
-                <div class="col">
-                    <form id="contactForm" class="form-control">
-                        <div class="form-inputs">
-                            <input type="text" name="from_name" class="input-field" placeholder="Name" required>
-                            <input type="email" name="reply_to" class="input-field" placeholder="Email" required>
-                        </div>
-                        <div class="text-area">
-                            <textarea name="message" placeholder="Message" required></textarea>
-                        </div>
-                        <div class="form-button">
-                            <button type="submit" class="btn" id="sendButton">
-                                Send <i class="uil uil-message"></i>
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </section>
- 
-  
-      </main>
-
-
-      <!-- --------------- FOOTER --------------- -->
-      <footer>
-         <div class="top-footer">
-            <p>Kanav Gathe</p>
-         </div>
-         <div class="middle-footer">
-            <ul class="footer-menu">
-               <li class="footer_menu_list">
-                  <a href="#home">Home</a>
-               </li>
-               <li class="footer_menu_list">
-                  <a href="#about">About</a>
-               </li>
-               <li class="footer_menu_list">
-                  <a href="#projects">Projects</a>
-               </li>
-               <li class="footer_menu_list">
-                  <a href="#contact">Contact</a>
-               </li>
-            </ul>
-         </div>
-         <div class="footer-social-icons">
-            <div class="icon"><a href="https://www.instagram.com/gathe_kanav/"><i class="uil uil-instagram"></a></i></div>
-            <div class="icon"><a href="https://www.linkedin.com/in/gathekanav/"><i class="uil uil-linkedin-alt"></a></i></div>
-            <div class="icon"><a href="https://x.com/gathe_kanav"><i class="fa-brands fa-x-twitter"></a></i></div>
-            <div class="icon"><a href="https://github.com/SlayerK15"><i class="uil uil-github-alt"></a></i></div>
-         </div>
-         <div class="bottom-footer">
-            <p>Copyright &copy; <a href="#home" style="text-decoration: none;">Kanav Gathe</a> - All rights reserved</p>
-         </div>
-      </footer>
-
-   </div>
-
-   <!-- Chat Widget -->
-   <button class="chat-toggle-btn" id="chatToggleBtn">
-      <i class="uil uil-comments"></i>
-   </button>
-
-   <div class="chat-widget" id="chatWidget">
-      <div class="chat-header">
-         <h3>Ask me anything about Kanav!</h3>
-         <button class="close-btn" onclick="toggleChat()">
-            <i class="uil uil-times"></i>
-         </button>
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand">Kanav Gathe</div>
+      <div class="links">
+        <a href="#livetimetable">LiveTimetable</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
       </div>
-      <div class="chat-messages" id="chatMessages">
-         <div class="message bot-message">Hi! I can help you learn more about Kanav's experience and projects. What would you like to know?
-         </div>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">MBA (Analytics) · IIM Kashipur · Class of 2028</div>
+    <h1>CS engineer who builds.<br>Aspiring <span class="hl">Product Manager</span>.</h1>
+    <p class="sub">I build products, not just features. My timetable-sync app onboarded 25 students — 11 stayed. That gap taught me more about retention, onboarding, and asking for the smallest useful thing than any course, and it's why I want to work in product.</p>
+    <div class="cta">
+      <a class="btn primary" href="#livetimetable">See the case study</a>
+      <a class="btn" href="https://www.linkedin.com/in/gathekanav" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/SlayerK15" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="mailto:gathekanav@gmail.com">Email me</a>
+    </div>
+    <div class="badge">Open to Product Management internships · Summer 2027 · ~2 months</div>
+  </div>
+</section>
+
+<section id="livetimetable">
+  <div class="wrap">
+    <div class="eyebrow">Case study</div>
+    <h2>LiveTimetable — the product that taught me retention</h2>
+    <p class="lede">IIM Kashipur's timetable lives in a central sheet that changes often. Students kept missing updates, or manually copying sessions into their calendars and watching them go stale.</p>
+
+    <div class="metrics">
+      <div class="metric"><div class="num">25</div><div class="lbl">students onboarded personally</div></div>
+      <div class="metric"><div class="num">11</div><div class="lbl">still active when I checked</div></div>
+      <div class="metric"><div class="num">44%</div><div class="lbl">retention — the number that mattered</div></div>
+    </div>
+
+    <div class="card">
+      <h3>The problem</h3>
+      <p>Schedule changes were announced in a shared sheet; students' personal calendars never reflected them. The cost of staying current was manual effort, every week, for every student.</p>
+    </div>
+    <div class="card">
+      <h3>What I built</h3>
+      <p>LiveTimetable reads the institute's central timetable and <strong>creates, updates, and removes Google Calendar events automatically</strong> when the schedule changes — across MBA sections A–D and MBA Analytics E–F. Built with <strong>Next.js, FastAPI, and PostgreSQL</strong>, deployed on Render, with guards so a bad timetable read never deletes a student's events.</p>
+      <p style="margin-top:10px"><a href="https://calendarapp-2r1h.onrender.com" target="_blank" rel="noopener">Live app</a> · <a href="https://github.com/SlayerK15/CalendarApp" target="_blank" rel="noopener">Code on GitHub</a></p>
+    </div>
+    <div class="card">
+      <h3>What happened</h3>
+      <p>I onboarded <strong>25 students myself</strong>. When I checked later, <strong>11 were still using it</strong> and 14 had dropped off. Sign-ups were easy; staying useful every week was the real product problem.</p>
+    </div>
+
+    <div class="lesson">Lesson: retention, not sign-ups, is the metric that matters. An earlier project of mine (LLM Factory) died of complexity — LiveTimetable taught me to ask for the smallest useful thing, ship it, and watch whether people come back.</div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">Experience</div>
+    <h2>Before the MBA</h2>
+    <p class="lede">Technical depth most PM candidates don't have — I can read the architecture, question the estimate, and still argue from the user's side of the table.</p>
+
+    <div class="card">
+      <h3>Freelance Web Developer — Horizon Films</h3>
+      <div class="meta">May – Jun 2026</div>
+      <p>Built and delivered a client website end to end for a film production company — from requirements to deployment, working directly with the client.</p>
+    </div>
+    <div class="card">
+      <h3>DevOps Intern — PearlThoughts</h3>
+      <div class="meta">Sep – Oct 2024 · Remote</div>
+      <ul class="tight">
+        <li>Built CI/CD pipelines with GitHub Actions and infrastructure as code with Terraform on AWS</li>
+        <li>Deployed a Medusa backend on AWS ECS Fargate Spot for cost-efficient, resilient hosting</li>
+        <li>Worked on scalable cloud infrastructure: EC2, ECS, Lambda, Docker</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">Skills</div>
+    <h2>Product + technical</h2>
+    <p class="lede">Currently exploring product analytics, SQL, experimentation, and how AI changes product decisions — on top of a CS and cloud foundation.</p>
+    <div class="skills">
+      <div class="skillbox">
+        <h3>Product</h3>
+        <div class="tags">
+          <span class="tag">Product Management</span><span class="tag">Product Analytics</span>
+          <span class="tag">User Research</span><span class="tag">A/B Testing</span>
+          <span class="tag">Roadmapping</span><span class="tag">Data Analysis</span>
+        </div>
       </div>
-      <div class="typing-indicator" id="typingIndicator">
-         <div class="typing-dot"></div>
+      <div class="skillbox">
+        <h3>Data</h3>
+        <div class="tags">
+          <span class="tag">SQL</span><span class="tag">Python</span>
+          <span class="tag">PostgreSQL</span>
+        </div>
       </div>
-      <div class="chat-input-container">
-         <input type="text" class="chat-input" id="chatInput" placeholder="Type your message...">
-         <button class="chat-send-btn" onclick="sendMessage()">
-            <i class="uil uil-message"></i>
-         </button>
+      <div class="skillbox">
+        <h3>Engineering</h3>
+        <div class="tags">
+          <span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Terraform</span>
+          <span class="tag">CI/CD · GitHub Actions</span><span class="tag">Linux</span>
+          <span class="tag">Shell Scripting</span><span class="tag">Next.js</span><span class="tag">FastAPI</span>
+        </div>
       </div>
-   </div>
+    </div>
+  </div>
+</section>
 
-   <!-- lenis -->
-   <script src="https://unpkg.com/lenis@1.1.19/dist/lenis.min.js"></script>
+<section id="education">
+  <div class="wrap">
+    <div class="eyebrow">Education</div>
+    <h2>Education</h2>
+    <div class="card">
+      <h3>Indian Institute of Management Kashipur</h3>
+      <div class="meta">MBA (Analytics) · 2026 – 2028</div>
+      <p>Business analytics, marketing, decision modelling, corporate finance — with a product-management lens on all of it.</p>
+    </div>
+    <div class="card">
+      <h3>Prof. Ram Meghe Institute of Technology</h3>
+      <div class="meta">BE, Computer Science · 8.63 CGPA</div>
+      <p>Computer science foundation: systems, software engineering, and the habit of building things that run in production.</p>
+    </div>
+  </div>
+</section>
 
-   <!-- ----- TYPING JS Link ----- -->
-   <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+<section id="contact" style="border-bottom:none">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2>Let's talk product</h2>
+    <p class="lede">I'm looking for a Product Management internship for summer 2027 (~2 months) where technical depth and user obsession both count.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:gathekanav@gmail.com">gathekanav@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/gathekanav" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/SlayerK15" target="_blank" rel="noopener">GitHub · SlayerK15</a>
+    </div>
+  </div>
+</section>
 
-   <!-- ----- SCROLL REVEAL JS Link----- -->
-   <script src="https://unpkg.com/scrollreveal"></script>
-
-   <!-- ----- MAIN JS ----- -->
-   <script src="script.js"></script>
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://www.linkedin.com/in/gathekanav" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/SlayerK15" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:gathekanav@gmail.com">Email</a>
+      <a href="https://github.com/SlayerK15/CalendarApp" target="_blank" rel="noopener">LiveTimetable code</a>
+    </div>
+    <p>Kanav Manoj Gathe · MBA (Analytics), IIM Kashipur '28 · Built by hand, no template.</p>
+  </div>
+</footer>
 </body>
-
 </html>
